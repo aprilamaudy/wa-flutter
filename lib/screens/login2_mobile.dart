@@ -2,8 +2,23 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'mobile_screen.dart';
 
-class Login2Mobile extends StatelessWidget {
+class Login2Mobile extends StatefulWidget {
   const Login2Mobile({super.key});
+
+  @override
+  State<Login2Mobile> createState() => _Login2MobileState();
+}
+
+class _Login2MobileState extends State<Login2Mobile> {
+  final TextEditingController _phoneController = TextEditingController();
+
+  bool get _canContinue => _phoneController.text.trim().isNotEmpty;
+
+  @override
+  void dispose() {
+    _phoneController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -116,8 +131,10 @@ class Login2Mobile extends StatelessWidget {
 
                   Expanded(
                     child: TextField(
+                      controller: _phoneController,
                       keyboardType: TextInputType.number,
                       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                      onChanged: (_) => setState(() {}),
                       style: const TextStyle(color: Colors.white),
                       decoration: const InputDecoration(
                         hintText: 'Nomor telepon',
@@ -144,23 +161,27 @@ class Login2Mobile extends StatelessWidget {
                   width: double.infinity,
                   height: 46,
                   child: ElevatedButton(
-                    onPressed: () {
-                      Navigator.of(context).pushReplacement(
-                        MaterialPageRoute(
-                          builder: (context) => const MobileScreen(),
-                        ),
-                      );
-                    },
+                    onPressed: _canContinue
+                        ? () {
+                            Navigator.of(context).pushReplacement(
+                              MaterialPageRoute(
+                                builder: (context) => const MobileScreen(),
+                              ),
+                            );
+                          }
+                        : null,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF202A33),
+                      backgroundColor: const Color(0xFF25D366),
                       disabledBackgroundColor: const Color(0xFF202A33),
+                      foregroundColor: Colors.black,
+                      disabledForegroundColor: const Color(0xFF60676D),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(24),
                       ),
                     ),
                     child: const Text(
                       'Berikutnya',
-                      style: TextStyle(color: Color(0xFF60676D), fontSize: 16),
+                      style: TextStyle(fontSize: 16),
                     ),
                   ),
                 ),
