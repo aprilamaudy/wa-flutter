@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'desktop_screen.dart';
 
 class LoginDesktop extends StatefulWidget {
@@ -11,6 +12,7 @@ class LoginDesktop extends StatefulWidget {
 class _LoginDesktopState extends State<LoginDesktop> {
   String selectedCountry = 'Indonesia';
   String countryCode = '+62';
+  bool _showCodeCard = false;
   final TextEditingController phoneController = TextEditingController();
 
   static const Color _beigeBg    = Color(0xFFF5EDE0);
@@ -19,6 +21,17 @@ class _LoginDesktopState extends State<LoginDesktop> {
   static const Color _textPrimary    = Color(0xFF111111);
   static const Color _textSecondary  = Color(0xFF6B7280);
   static const Color _whatsAppGreen  = Color(0xFF25D366);
+  static const List<String> _codeChars = [
+    'T',
+    'H',
+    'W',
+    '2',
+    '-',
+    'N',
+    'R',
+    'Q',
+    'S',
+  ];
 
   @override
   void dispose() {
@@ -42,8 +55,10 @@ class _LoginDesktopState extends State<LoginDesktop> {
                 const SizedBox(height: 16),
                 // ── Main Card ────────────────────────────────────────
                 _buildMainCard(),
-                const SizedBox(height: 24),
-                _buildFooterSection(),
+                if (!_showCodeCard) ...[
+                  const SizedBox(height: 24),
+                  _buildFooterSection(),
+                ],
               ],
             ),
           ),
@@ -220,6 +235,10 @@ class _LoginDesktopState extends State<LoginDesktop> {
   }
 
   Widget _buildMainCard() {
+    if (_showCodeCard) {
+      return _buildCodeCard();
+    }
+
     return Container(
       width: 700,           // same width as banner
       decoration: BoxDecoration(
@@ -321,24 +340,42 @@ class _LoginDesktopState extends State<LoginDesktop> {
               borderRadius: BorderRadius.circular(40),
             ),
             padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: TextField(
-              controller: phoneController,
-              decoration: InputDecoration(
-                hintText: countryCode,
-                hintStyle: const TextStyle(
-                  color: _textPrimary,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
+            child: Row(
+              children: [
+                Text(
+                  countryCode,
+                  style: const TextStyle(
+                    color: _textPrimary,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
-                border: InputBorder.none,
-                contentPadding: const EdgeInsets.symmetric(vertical: 14),
-              ),
-              style: const TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w500,
-                color: _textPrimary,
-              ),
-              keyboardType: TextInputType.phone,
+                const SizedBox(width: 8),
+                Expanded(
+                  child: TextField(
+                    controller: phoneController,
+                    decoration: const InputDecoration(
+                      hintText: 'Phone number',
+                      hintStyle: TextStyle(
+                        color: _textSecondary,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w400,
+                      ),
+                      border: InputBorder.none,
+                      contentPadding: EdgeInsets.symmetric(vertical: 14),
+                    ),
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                      color: _textPrimary,
+                    ),
+                    keyboardType: TextInputType.phone,
+                    inputFormatters: [
+                      FilteringTextInputFormatter.digitsOnly,
+                    ],
+                  ),
+                ),
+              ],
             ),
           ),
           const SizedBox(height: 36),
@@ -346,11 +383,7 @@ class _LoginDesktopState extends State<LoginDesktop> {
           // ── Next Button ───────────────────────────────────
           ElevatedButton(
             onPressed: () {
-              Navigator.of(context).pushReplacement(
-                MaterialPageRoute(
-                  builder: (context) => const DesktopScreen(),
-                ),
-              );
+              setState(() => _showCodeCard = true);
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFF1DAA61),
@@ -412,6 +445,328 @@ class _LoginDesktopState extends State<LoginDesktop> {
         ],
       ),
     );
+  }
+
+  Widget _buildCodeCard() {
+    return Container(
+      width: 700,
+      decoration: BoxDecoration(
+        color: _white,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: _strokeBlack, width: 1.5),
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: 60, vertical: 48),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            'Enter code on phone',
+            style: TextStyle(
+              fontSize: 30,
+              fontWeight: FontWeight.w700,
+              color: _textPrimary,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Row(
+            children: [
+              const Text(
+                'Linking WhatsApp account ',
+                style: TextStyle(
+                  fontSize: 15,
+                  color: _textPrimary,
+                ),
+              ),
+              Flexible(
+                child: Text(
+                  _formattedPhoneNumber,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    color: _textPrimary,
+                  ),
+                ),
+              ),
+              const Text(
+                ' (',
+                style: TextStyle(fontSize: 15, color: _textPrimary),
+              ),
+              GestureDetector(
+                onTap: () => setState(() => _showCodeCard = false),
+                child: const Text(
+                  'edit',
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    color: _whatsAppGreen,
+                    decoration: TextDecoration.underline,
+                    decorationColor: _whatsAppGreen,
+                  ),
+                ),
+              ),
+              const Text(
+                ')',
+                style: TextStyle(fontSize: 15, color: _textPrimary),
+              ),
+            ],
+          ),
+          const SizedBox(height: 32),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 24),
+            decoration: BoxDecoration(
+              color: const Color(0xFFF3F4F6),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: _codeChars.map(_buildCodeChar).toList(),
+            ),
+          ),
+          const SizedBox(height: 28),
+          _buildCodeStep(
+            number: '1',
+            child: Row(
+              children: [
+                const Text(
+                  'Open ',
+                  style: TextStyle(fontSize: 15, color: _textPrimary),
+                ),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: _whatsAppGreen,
+                    borderRadius: BorderRadius.circular(5),
+                  ),
+                  child: const Text(
+                    'WhatsApp',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                      color: _white,
+                    ),
+                  ),
+                ),
+                const Text(
+                  ' on your phone',
+                  style: TextStyle(fontSize: 15, color: _textPrimary),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+          _buildCodeStep(
+            number: '2',
+            child: Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
+              runSpacing: 6,
+              children: [
+                const Text(
+                  'On Android tap ',
+                  style: TextStyle(fontSize: 15, color: _textPrimary),
+                ),
+                const Text(
+                  'Menu',
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    color: _textPrimary,
+                  ),
+                ),
+                _buildCircleIcon('Menu', Icons.more_vert),
+                const Text(
+                  ' - On iPhone tap ',
+                  style: TextStyle(fontSize: 15, color: _textPrimary),
+                ),
+                const Text(
+                  'Settings',
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    color: _textPrimary,
+                  ),
+                ),
+                _buildCircleIcon('Settings', Icons.settings_outlined),
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+          _buildCodeStep(
+            number: '3',
+            child: RichText(
+              text: const TextSpan(
+                style: TextStyle(fontSize: 15, color: _textPrimary),
+                children: [
+                  TextSpan(text: 'Tap '),
+                  TextSpan(
+                    text: 'Linked devices',
+                    style: TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                  TextSpan(text: ', then '),
+                  TextSpan(
+                    text: 'Link device',
+                    style: TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 14),
+          _buildCodeStep(
+            number: '4',
+            child: const Text(
+              'Tap Link with phone number instead and enter this code on your phone',
+              style: TextStyle(fontSize: 15, color: _textPrimary),
+            ),
+          ),
+          const SizedBox(height: 22),
+          InkWell(
+            onTap: () {},
+            splashColor: Colors.transparent,
+            highlightColor: Colors.transparent,
+            child: const Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  'Log in with QR code',
+                  style: TextStyle(
+                    color: _textPrimary,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    decoration: TextDecoration.underline,
+                    decorationColor: _whatsAppGreen,
+                    decorationThickness: 2,
+                  ),
+                ),
+                SizedBox(width: 6),
+                Icon(
+                  Icons.chevron_right,
+                  color: _textPrimary,
+                  size: 18,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCodeChar(String char) {
+    if (char == '-') {
+      return GestureDetector(
+        onTap: _goToHome,
+        child: const Padding(
+          padding: EdgeInsets.symmetric(horizontal: 6),
+          child: Text(
+            '-',
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.w800,
+              color: _textPrimary,
+            ),
+          ),
+        ),
+      );
+    }
+
+    return GestureDetector(
+      onTap: _goToHome,
+      child: Container(
+        margin: const EdgeInsets.only(right: 8),
+        width: 44,
+        height: 52,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: _white,
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: const Color(0xFF9CA3AF), width: 1.2),
+        ),
+        child: Text(
+          char,
+          style: const TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.w800,
+            color: _textPrimary,
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _goToHome() {
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute(
+        builder: (context) => const DesktopScreen(),
+      ),
+    );
+  }
+
+  Widget _buildCodeStep({required String number, required Widget child}) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          width: 24,
+          height: 24,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(color: _strokeBlack, width: 1.2),
+          ),
+          child: Text(
+            number,
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w500,
+              color: _textPrimary,
+            ),
+          ),
+        ),
+        const SizedBox(width: 12),
+        Flexible(child: child),
+      ],
+    );
+  }
+
+  Widget _buildCircleIcon(String tooltip, IconData icon) {
+    return Tooltip(
+      message: tooltip,
+      child: Container(
+        width: 22,
+        height: 22,
+        margin: const EdgeInsets.symmetric(horizontal: 3),
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          border: Border.all(color: const Color(0xFF9CA3AF), width: 1),
+        ),
+        child: Icon(icon, size: 14, color: _textSecondary),
+      ),
+    );
+  }
+
+  String get _formattedPhoneNumber {
+    final digits = phoneController.text.trim();
+    if (digits.isEmpty) {
+      return countryCode;
+    }
+
+    return '$countryCode ${_formatPhoneDigits(digits)}';
+  }
+
+  String _formatPhoneDigits(String digits) {
+    if (digits.length <= 3) {
+      return digits;
+    }
+    if (digits.length <= 7) {
+      return '${digits.substring(0, 3)}-${digits.substring(3)}';
+    }
+    return '${digits.substring(0, 3)}-'
+        '${digits.substring(3, 7)}-'
+        '${digits.substring(7)}';
   }
 
   String _getFlag(String country) {
