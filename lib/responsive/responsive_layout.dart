@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../screens/login_desktop.dart';
-import '../screens/mobile_screen.dart';
+import '../screens/login1_mobile.dart';
 
 class ResponsiveLayout extends StatelessWidget {
   const ResponsiveLayout({super.key});
@@ -12,7 +12,7 @@ class ResponsiveLayout extends StatelessWidget {
         if (constraints.maxWidth > 800) {
           return const LoginDesktop();
         }
-        return const MobileScreen();
+        return const Login1Mobile();
       },
     );
   }
