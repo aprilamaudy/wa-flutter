@@ -21,6 +21,12 @@ class _LoginDesktopState extends State<LoginDesktop> {
   static const Color _whatsAppGreen  = Color(0xFF25D366);
 
   @override
+  void dispose() {
+    phoneController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: _beigeBg,
