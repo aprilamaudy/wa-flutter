@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'home_responsive_screen.dart';
 import 'login2_mobile.dart';
-import 'mobile_screen.dart';
 
 class LoginOtpMobile extends StatefulWidget {
   const LoginOtpMobile({
@@ -150,7 +150,7 @@ class _LoginOtpMobileState extends State<LoginOtpMobile> {
                                       Navigator.of(context).pushReplacement(
                                         MaterialPageRoute(
                                           builder: (context) =>
-                                              const MobileScreen(),
+                                              const HomeResponsiveScreen(),
                                         ),
                                       );
                                     }

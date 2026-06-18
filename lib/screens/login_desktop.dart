@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'desktop_screen.dart';
+import 'home_responsive_screen.dart';
 
 class LoginDesktop extends StatefulWidget {
   const LoginDesktop({super.key});
@@ -702,7 +702,7 @@ class _LoginDesktopState extends State<LoginDesktop> {
   void _goToHome() {
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(
-        builder: (context) => const DesktopScreen(),
+        builder: (context) => const HomeResponsiveScreen(),
       ),
     );
   }
