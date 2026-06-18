@@ -531,26 +531,29 @@ class _LoginDesktopState extends State<LoginDesktop> {
             child: Row(
               children: [
                 const Text(
-                  'Open ',
+                  'Buka ',
                   style: TextStyle(fontSize: 15, color: _textPrimary),
                 ),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                  decoration: BoxDecoration(
-                    color: _whatsAppGreen,
-                    borderRadius: BorderRadius.circular(5),
+                const Text(
+                  'WhatsApp',
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    color: _textPrimary,
                   ),
-                  child: const Text(
-                    'WhatsApp',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                      color: _white,
-                    ),
+                ),
+                const SizedBox(width: 5),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(6),
+                  child: Image.asset(
+                    'lib/assets/image/whatsapp.png',
+                    width: 26,
+                    height: 26,
+                    fit: BoxFit.cover,
                   ),
                 ),
                 const Text(
-                  ' on your phone',
+                  ' di telepon',
                   style: TextStyle(fontSize: 15, color: _textPrimary),
                 ),
               ],
@@ -564,7 +567,7 @@ class _LoginDesktopState extends State<LoginDesktop> {
               runSpacing: 6,
               children: [
                 const Text(
-                  'On Android tap ',
+                  'Di Android ketuk ',
                   style: TextStyle(fontSize: 15, color: _textPrimary),
                 ),
                 const Text(
@@ -577,18 +580,18 @@ class _LoginDesktopState extends State<LoginDesktop> {
                 ),
                 _buildCircleIcon('Menu', Icons.more_vert),
                 const Text(
-                  ' - On iPhone tap ',
+                  ' - Di iPhone ketuk ',
                   style: TextStyle(fontSize: 15, color: _textPrimary),
                 ),
                 const Text(
-                  'Settings',
+                  'Pengaturan',
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
                     color: _textPrimary,
                   ),
                 ),
-                _buildCircleIcon('Settings', Icons.settings_outlined),
+                _buildCircleIcon('Pengaturan', Icons.settings_outlined),
               ],
             ),
           ),
@@ -599,14 +602,14 @@ class _LoginDesktopState extends State<LoginDesktop> {
               text: const TextSpan(
                 style: TextStyle(fontSize: 15, color: _textPrimary),
                 children: [
-                  TextSpan(text: 'Tap '),
+                  TextSpan(text: 'Ketuk '),
                   TextSpan(
-                    text: 'Linked devices',
+                    text: 'Perangkat tertaut',
                     style: TextStyle(fontWeight: FontWeight.w700),
                   ),
-                  TextSpan(text: ', then '),
+                  TextSpan(text: ', lalu '),
                   TextSpan(
-                    text: 'Link device',
+                    text: 'Tautkan perangkat',
                     style: TextStyle(fontWeight: FontWeight.w700),
                   ),
                 ],
@@ -617,7 +620,7 @@ class _LoginDesktopState extends State<LoginDesktop> {
           _buildCodeStep(
             number: '4',
             child: const Text(
-              'Tap Link with phone number instead and enter this code on your phone',
+              'Ketuk Tautkan dengan nomor telepon saja, lalu masukkan kode ini di telepon Anda',
               style: TextStyle(fontSize: 15, color: _textPrimary),
             ),
           ),
@@ -630,7 +633,7 @@ class _LoginDesktopState extends State<LoginDesktop> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  'Log in with QR code',
+                  'Login dengan kode QR',
                   style: TextStyle(
                     color: _textPrimary,
                     fontSize: 16,
@@ -751,7 +754,7 @@ class _LoginDesktopState extends State<LoginDesktop> {
   String get _formattedPhoneNumber {
     final digits = phoneController.text.trim();
     if (digits.isEmpty) {
-      return countryCode;
+      return '$countryCode 815-2611-67882';
     }
 
     return '$countryCode ${_formatPhoneDigits(digits)}';

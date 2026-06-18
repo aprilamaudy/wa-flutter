@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'mobile_screen.dart';
+import 'loginotp_mobile.dart';
 
 class Login2Mobile extends StatefulWidget {
   const Login2Mobile({super.key});
@@ -165,7 +165,9 @@ class _Login2MobileState extends State<Login2Mobile> {
                         ? () {
                             Navigator.of(context).pushReplacement(
                               MaterialPageRoute(
-                                builder: (context) => const MobileScreen(),
+                                builder: (context) => LoginOtpMobile(
+                                  phoneNumber: _formattedPhoneNumber,
+                                ),
                               ),
                             );
                           }
@@ -191,5 +193,13 @@ class _Login2MobileState extends State<Login2Mobile> {
         ),
       ),
     );
+  }
+
+  String get _formattedPhoneNumber {
+    final digits = _phoneController.text.trim();
+    if (digits.startsWith('0')) {
+      return digits;
+    }
+    return '0$digits';
   }
 }
